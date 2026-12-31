@@ -4,7 +4,8 @@
 // apiBaseUrl é a URL base da API da Digital Store. Em desenvolvimento ela é
 // "/api": o proxy do Angular (proxy.conf.json) repassa pra API Java em
 // http://localhost:8080, então o navegador enxerga tudo na mesma origem e
-// não esbarra em CORS (a API Java ainda não libera CORS).
+// não esbarra em CORS. Publicado em outra origem, a API Java/.NET libera
+// pela allowlist de CORS dela (CORS_ORIGENS) — nunca para qualquer site.
 //
 // Pra apontar pra outra API — a .NET da etapa 3, por exemplo, ou uma API
 // publicada — basta trocar este valor pela URL dela, sem tocar em nenhum

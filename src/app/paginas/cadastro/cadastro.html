@@ -5,25 +5,25 @@
   <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
     <label>
       Nome
-      <input type="text" formControlName="nome" autocomplete="name" />
+      <input type="text" formControlName="nome" autocomplete="name" id="campo-nome" [attr.aria-invalid]="formulario.controls.nome.touched && formulario.controls.nome.invalid ? true : null" [attr.aria-describedby]="formulario.controls.nome.touched && formulario.controls.nome.invalid ? 'erro-nome' : null" />
       @if (formulario.controls.nome.touched && formulario.controls.nome.invalid) {
-        <span class="erro-campo">Informe seu nome.</span>
+        <span class="erro-campo" id="erro-nome">Informe seu nome.</span>
       }
     </label>
 
     <label>
       E-mail
-      <input type="email" formControlName="email" autocomplete="email" />
+      <input type="email" formControlName="email" autocomplete="email" id="campo-email" [attr.aria-invalid]="formulario.controls.email.touched && formulario.controls.email.invalid ? true : null" [attr.aria-describedby]="formulario.controls.email.touched && formulario.controls.email.invalid ? 'erro-email' : null" />
       @if (formulario.controls.email.touched && formulario.controls.email.invalid) {
-        <span class="erro-campo">Informe um e-mail válido.</span>
+        <span class="erro-campo" id="erro-email">Informe um e-mail válido.</span>
       }
     </label>
 
     <label>
       Senha
-      <input type="password" formControlName="senha" autocomplete="new-password" />
+      <input type="password" formControlName="senha" autocomplete="new-password" id="campo-senha" [attr.aria-invalid]="formulario.controls.senha.touched && formulario.controls.senha.invalid ? true : null" [attr.aria-describedby]="formulario.controls.senha.touched && formulario.controls.senha.invalid ? 'erro-senha' : null" />
       @if (formulario.controls.senha.touched && formulario.controls.senha.invalid) {
-        <span class="erro-campo">A senha precisa de pelo menos 6 caracteres.</span>
+        <span class="erro-campo" id="erro-senha">A senha precisa de pelo menos 8 caracteres.</span>
       }
     </label>
 

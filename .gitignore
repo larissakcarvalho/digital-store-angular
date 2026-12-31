@@ -13,3 +13,8 @@ dist/
 # Logs e cobertura
 *.log
 coverage/
+
+# Ambiente local (segredo não versiona; o exemplo, sim)
+.env
+.env.*
+!.env.example

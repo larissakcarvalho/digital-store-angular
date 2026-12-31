@@ -8,7 +8,7 @@ import { App } from './app';
 // (Entrar / Criar conta, sem link Admin).
 describe('App', () => {
   beforeEach(async () => {
-    localStorage.clear();
+    sessionStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],

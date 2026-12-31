@@ -17,6 +17,7 @@ describe('AuthService', () => {
   let httpMock: HttpTestingController;
 
   beforeEach(() => {
+    sessionStorage.clear();
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -66,7 +67,7 @@ describe('AuthService', () => {
   });
 
   it('token vencido não vira sessão fantasma', () => {
-    localStorage.setItem(
+    sessionStorage.setItem(
       'digital-store-token',
       tokenFalso({
         sub: 'cliente@exemplo.com',
@@ -81,5 +82,32 @@ describe('AuthService', () => {
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     expect(TestBed.inject(AuthService).sessao()).toBeNull();
+  });
+
+  it('token sem exp não vira sessão', () => {
+    sessionStorage.setItem(
+      'digital-store-token',
+      tokenFalso({ sub: 'cliente@exemplo.com', nome: 'Cliente', papel: 'CLIENTE' }),
+    );
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const servico = TestBed.inject(AuthService);
+    expect(servico.sessao()).toBeNull();
+    expect(servico.token()).toBeNull();
+  });
+
+  it('token fica no sessionStorage, não no localStorage', () => {
+    const token = tokenFalso({
+      sub: 'cliente@exemplo.com',
+      nome: 'Cliente',
+      papel: 'CLIENTE',
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    });
+    service.entrar('cliente@exemplo.com', 'segredo123').subscribe();
+    httpMock.expectOne('/api/auth/login').flush({ token });
+    expect(sessionStorage.getItem('digital-store-token')).toBe(token);
+    expect(localStorage.getItem('digital-store-token')).toBeNull();
   });
 });

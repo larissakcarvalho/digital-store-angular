@@ -14,6 +14,12 @@
       (input)="aoBuscar($event)"
     />
   </label>
+  <!-- Leitor de tela ouve quantos produtos a busca encontrou. -->
+  <p class="sr-only" role="status" aria-live="polite">
+    @if (!carregando() && !erro()) {
+      {{ visiveis().length }} produto(s) encontrado(s)
+    }
+  </p>
 </section>
 
 @if (carregando()) {
@@ -24,7 +30,7 @@
     <button type="button" class="botao" (click)="carregar()">Tentar de novo</button>
   </div>
 } @else if (visiveis().length === 0) {
-  <p class="estado">Nenhum produto encontrado para “{{ busca() }}”.</p>
+  <p class="estado" role="status">Nenhum produto encontrado para “{{ busca() }}”.</p>
 } @else {
   <section class="grade" aria-label="Produtos">
     @for (produto of visiveis(); track produto.id) {

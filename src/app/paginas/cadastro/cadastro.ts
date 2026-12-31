@@ -24,7 +24,7 @@ export class Cadastro {
     nome: ['', [Validators.required]],
     email: ['', [Validators.required, Validators.email]],
     // Mínimo de 6, igual à regra da API — validar aqui evita a viagem perdida.
-    senha: ['', [Validators.required, Validators.minLength(6)]],
+    senha: ['', [Validators.required, Validators.minLength(8)]],
   });
 
   protected enviar(): void {

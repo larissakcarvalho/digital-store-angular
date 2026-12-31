@@ -15,7 +15,7 @@ pedem junto. O front React atual segue intacto em produção.
   Checkout/pagamento fora do escopo, igual à loja atual (o botão diz isso).
 - **Entrar / Criar conta** (`/entrar`, `/cadastro`) — formulários reativos
   com validação, consumindo `POST /auth/login` e `POST /auth/cadastro`.
-  O JWT fica no `localStorage` e vai em toda chamada pelo interceptor.
+  O JWT fica no `sessionStorage` (fechar a aba encerra o login) e vai só nas chamadas à API, pelo interceptor — que também impõe timeout de 12s e derruba a sessão num 401.
 - **Admin** (`/admin`) — CRUD completo de produtos (criar, editar, excluir),
   rota protegida por guard de papel ADMIN. A segurança de verdade é a API:
   sem papel, ela responde 403 e a tela mostra o erro dela.
@@ -36,7 +36,7 @@ npm start          # http://localhost:4200
 
 Em desenvolvimento, o front chama `/api/...` e o proxy do Angular
 (`proxy.conf.json`) repassa pra API em `localhost:8080` — mesma origem pro
-navegador, sem esbarrar em CORS (a API Java ainda não libera CORS).
+navegador, sem esbarrar em CORS. Publicado em outra origem, a API libera pela allowlist dela (`CORS_ORIGENS`).
 
 ## URL base configurável
 
@@ -86,4 +86,4 @@ fácil de testar e de explicar em entrevista.
 Etapa Angular construída e provada localmente: build de produção verde,
 suíte de testes verde e integração viva com a API Java (vitrine com os 8
 produtos, login de admin e criação de produto pelo caminho do front).
-Publicação (repo no GitHub + deploy) é o passo seguinte.
+O repositório está público no GitHub; deploy do front é o passo seguinte. CI roda testes e build a cada push/PR.

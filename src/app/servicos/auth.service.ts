@@ -6,7 +6,8 @@ import { Sessao, TokenResposta } from '../modelos/usuario';
 
 // Serviço de autenticação: guarda o JWT e sabe quem está logada.
 //
-// O token fica no localStorage (igual ao front em React) e a sessão vira um
+// O token fica no sessionStorage (igual ao front em React: fechar a aba
+// encerra o login) e a sessão vira um
 // signal: qualquer tela que ler sessao() reage sozinha quando a pessoa entra
 // ou sai, sem precisar de estado global montado na mão. O papel lido do
 // token serve só pra montar a interface (mostrar o menu Admin); a API
@@ -40,22 +41,32 @@ export class AuthService {
 
   /** Sai da conta: apaga o token e a sessão volta a null. */
   sair(): void {
-    localStorage.removeItem(CHAVE_TOKEN);
+    sessionStorage.removeItem(CHAVE_TOKEN);
     this.sessao.set(null);
   }
 
-  /** Token cru pro interceptor anexar no cabeçalho Authorization. */
+  /**
+   * Token cru pro interceptor anexar no cabeçalho Authorization — só se
+   * ainda válido: token vencido/sem exp é descartado aqui em vez de ser
+   * enviado e voltar 401 da API.
+   */
   token(): string | null {
-    return localStorage.getItem(CHAVE_TOKEN);
+    const token = sessionStorage.getItem(CHAVE_TOKEN);
+    if (!token) return null;
+    if (!this.decodificar(token)) {
+      this.sair();
+      return null;
+    }
+    return token;
   }
 
   private guardarToken(token: string): void {
-    localStorage.setItem(CHAVE_TOKEN, token);
+    sessionStorage.setItem(CHAVE_TOKEN, token);
     this.sessao.set(this.decodificar(token));
   }
 
   private lerSessaoSalva(): Sessao | null {
-    const token = localStorage.getItem(CHAVE_TOKEN);
+    const token = sessionStorage.getItem(CHAVE_TOKEN);
     return token ? this.decodificar(token) : null;
   }
 
@@ -78,7 +89,9 @@ export class AuthService {
         papel?: string;
         exp?: number;
       };
-      if (!claims.sub || (claims.exp && claims.exp * 1000 < Date.now())) {
+      // exp é obrigatório: as APIs sempre emitem, então token sem prazo
+      // não vira sessão eterna no front.
+      if (!claims.sub || !claims.exp || claims.exp * 1000 < Date.now()) {
         return null;
       }
       return {
