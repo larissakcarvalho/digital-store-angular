@@ -1,7 +1,7 @@
 <a class="cartao" [routerLink]="['/produto', produto().id]">
   <div class="foto">
     @if (produto().imagem) {
-      <img [src]="produto().imagem" [alt]="produto().nome" loading="lazy" />
+      <img [src]="produto().imagem" alt="" width="640" height="480" loading="lazy" />
     } @else {
       <span class="sem-foto" aria-hidden="true">Digital Store</span>
     }

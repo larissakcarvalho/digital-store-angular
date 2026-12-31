@@ -22,10 +22,10 @@
         <table>
           <thead>
             <tr>
-              <th>Produto</th>
-              <th>Preço</th>
-              <th>Estoque</th>
-              <th><span class="sr-only">Ações</span></th>
+              <th scope="col">Produto</th>
+              <th scope="col">Preço</th>
+              <th scope="col">Estoque</th>
+              <th scope="col"><span class="sr-only">Ações</span></th>
             </tr>
           </thead>
           <tbody>
@@ -57,17 +57,17 @@
 
       <label>
         Nome
-        <input type="text" formControlName="nome" />
+        <input type="text" formControlName="nome" id="campo-nome" [attr.aria-invalid]="formulario.controls.nome.touched && formulario.controls.nome.invalid ? true : null" [attr.aria-describedby]="formulario.controls.nome.touched && formulario.controls.nome.invalid ? 'erro-nome' : null" />
         @if (formulario.controls.nome.touched && formulario.controls.nome.invalid) {
-          <span class="erro-campo">Nome é obrigatório (até 120 caracteres).</span>
+          <span class="erro-campo" id="erro-nome">Nome é obrigatório (até 120 caracteres).</span>
         }
       </label>
 
       <label>
         Slug
-        <input type="text" formControlName="slug" placeholder="tenis-urban-classic" />
+        <input type="text" formControlName="slug" placeholder="tenis-urban-classic" id="campo-slug" [attr.aria-invalid]="formulario.controls.slug.touched && formulario.controls.slug.invalid ? true : null" [attr.aria-describedby]="formulario.controls.slug.touched && formulario.controls.slug.invalid ? 'erro-slug' : null" />
         @if (formulario.controls.slug.touched && formulario.controls.slug.invalid) {
-          <span class="erro-campo">Só letras minúsculas, números e hífens.</span>
+          <span class="erro-campo" id="erro-slug">Só letras minúsculas, números e hífens.</span>
         }
       </label>
 
@@ -79,9 +79,9 @@
       <div class="dupla">
         <label>
           Preço (R$)
-          <input type="number" formControlName="preco" min="0" step="0.01" />
+          <input type="number" formControlName="preco" min="0" step="0.01" id="campo-preco" [attr.aria-invalid]="formulario.controls.preco.touched && formulario.controls.preco.invalid ? true : null" [attr.aria-describedby]="formulario.controls.preco.touched && formulario.controls.preco.invalid ? 'erro-preco' : null" />
           @if (formulario.controls.preco.touched && formulario.controls.preco.invalid) {
-            <span class="erro-campo">Preço deve ser maior que zero.</span>
+            <span class="erro-campo" id="erro-preco">Preço deve ser maior que zero.</span>
           }
         </label>
         <label>
@@ -94,9 +94,9 @@
       <div class="dupla">
         <label>
           Estoque
-          <input type="number" formControlName="estoque" min="0" step="1" />
+          <input type="number" formControlName="estoque" min="0" step="1" id="campo-estoque" [attr.aria-invalid]="formulario.controls.estoque.touched && formulario.controls.estoque.invalid ? true : null" [attr.aria-describedby]="formulario.controls.estoque.touched && formulario.controls.estoque.invalid ? 'erro-estoque' : null" />
           @if (formulario.controls.estoque.touched && formulario.controls.estoque.invalid) {
-            <span class="erro-campo">Estoque não pode ser negativo.</span>
+            <span class="erro-campo" id="erro-estoque">Estoque não pode ser negativo.</span>
           }
         </label>
         <label>

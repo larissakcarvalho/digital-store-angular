@@ -153,3 +153,17 @@ textarea:focus-visible {
   margin: 20px 0 0;
   text-align: center;
 }
+
+/* Link "pular para o conteúdo": invisível até receber foco pelo teclado. */
+.pular-conteudo {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: #111;
+  color: #fff;
+}
+.pular-conteudo:focus {
+  left: 0;
+}
