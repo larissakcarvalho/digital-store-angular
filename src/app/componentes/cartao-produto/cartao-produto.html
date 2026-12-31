@@ -1,0 +1,27 @@
+<a class="cartao" [routerLink]="['/produto', produto().id]">
+  <div class="foto">
+    @if (produto().imagem) {
+      <img [src]="produto().imagem" [alt]="produto().nome" loading="lazy" />
+    } @else {
+      <span class="sem-foto" aria-hidden="true">Digital Store</span>
+    }
+    @if (produto().emPromocao) {
+      <span class="selo">-{{ desconto() }}%</span>
+    }
+  </div>
+  <div class="corpo">
+    <h3>{{ produto().nome }}</h3>
+    @if (produto().descricao) {
+      <p>{{ produto().descricao }}</p>
+    }
+    <div class="precos">
+      @if (produto().emPromocao) {
+        <span class="antigo">{{ precoAntigo() }}</span>
+      }
+      <strong>{{ preco() }}</strong>
+    </div>
+    @if (produto().estoque === 0) {
+      <span class="esgotado">Esgotado no momento</span>
+    }
+  </div>
+</a>

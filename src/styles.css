@@ -1,0 +1,155 @@
+/* Tema global da Digital Store: grafite + violeta, a identidade da Larissa.
+   Variáveis num lugar só — componente nenhum inventa cor própria. */
+:root {
+  --grafite: #121218;
+  --superficie: #1a1a22;
+  --superficie-2: #22222e;
+  --borda: #2e2e3d;
+  --texto: #f4f4f8;
+  --texto-suave: #a7a7ba;
+  --violeta: #8b5cf6;
+  --violeta-claro: #c4b5fd;
+  --violeta-suave: rgba(139, 92, 246, 0.16);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(139, 92, 246, 0.22), transparent 60%),
+    radial-gradient(700px 420px at -10% 10%, rgba(91, 33, 182, 0.18), transparent 55%),
+    var(--grafite);
+  color: var(--texto);
+  min-height: 100dvh;
+}
+
+a {
+  color: var(--violeta-claro);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Botões compartilhados por todas as telas. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+.botao:hover:not(:disabled) {
+  border-color: var(--violeta);
+  transform: translateY(-1px);
+}
+.botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.botao.primario {
+  background: linear-gradient(92deg, var(--violeta), #6d28d9);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.35);
+}
+.botao.pequeno {
+  padding: 8px 14px;
+  font-size: 0.92rem;
+}
+.botao.perigo:hover:not(:disabled) {
+  border-color: #e06565;
+  color: #f3b3b3;
+}
+.botao.largo {
+  width: 100%;
+}
+
+/* Formulários: login, cadastro e admin usam o mesmo desenho de campo. */
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: var(--grafite);
+  color: var(--texto);
+  font: inherit;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--violeta);
+  outline-offset: 1px;
+}
+.erro-campo {
+  color: #f3b3b3;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.erro-geral {
+  border: 1px solid rgba(224, 101, 101, 0.45);
+  background: rgba(224, 101, 101, 0.1);
+  color: #f3b3b3;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 0;
+}
+.dica {
+  color: var(--texto-suave);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* Cartão central das telas de entrar/cadastro. */
+.cartao-form {
+  max-width: 440px;
+  margin: 56px auto 72px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: linear-gradient(165deg, var(--superficie-2), var(--superficie));
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.cartao-form h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+.cartao-form .sub {
+  color: var(--texto-suave);
+  margin: 0 0 24px;
+}
+.cartao-form form {
+  display: grid;
+  gap: 16px;
+}
+.cartao-form .troca {
+  color: var(--texto-suave);
+  margin: 20px 0 0;
+  text-align: center;
+}

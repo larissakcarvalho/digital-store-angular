@@ -1,0 +1,33 @@
+<header class="topo">
+  <a class="marca" routerLink="/" aria-label="Digital Store — início">
+    <span class="marca-icone" aria-hidden="true">DS</span>
+    <span>Digital<strong>Store</strong></span>
+  </a>
+
+  <nav aria-label="Navegação principal">
+    <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">
+      Vitrine
+    </a>
+    @if (auth.ehAdmin()) {
+      <a routerLink="/admin" routerLinkActive="ativo">Admin</a>
+    }
+    @if (auth.sessao(); as sessao) {
+      <span class="quem">Olá, {{ sessao.nome }}</span>
+      <button type="button" class="botao pequeno" (click)="sair()">Sair</button>
+    } @else {
+      <a routerLink="/entrar" routerLinkActive="ativo">Entrar</a>
+      <a class="botao primario pequeno" routerLink="/cadastro">Criar conta</a>
+    }
+  </nav>
+</header>
+
+<main class="conteudo">
+  <router-outlet />
+</main>
+
+<footer class="rodape">
+  <p>
+    Digital Store em Angular consumindo a API em Java/Spring — projeto de
+    estudo da Larissa Carvalho. Checkout e pagamento fora do escopo.
+  </p>
+</footer>

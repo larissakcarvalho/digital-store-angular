@@ -1,0 +1,15 @@
+# Dependências e build
+node_modules/
+dist/
+.angular/
+
+# Sistema e editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Logs e cobertura
+*.log
+coverage/

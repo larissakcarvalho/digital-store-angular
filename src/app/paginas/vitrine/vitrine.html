@@ -1,0 +1,34 @@
+<section class="hero">
+  <p class="olho">Digital Store</p>
+  <h1>Seu próximo passo começa aqui.</h1>
+  <p class="sub">
+    Catálogo servido pela API em Java/Spring, exibido neste front em Angular —
+    a mesma loja, refeita nas stacks novas.
+  </p>
+  <label class="busca">
+    <span class="sr-only">Buscar produto</span>
+    <input
+      type="search"
+      placeholder="Buscar tênis, camiseta, mochila…"
+      [value]="busca()"
+      (input)="aoBuscar($event)"
+    />
+  </label>
+</section>
+
+@if (carregando()) {
+  <p class="estado" role="status">Carregando o catálogo…</p>
+} @else if (erro()) {
+  <div class="estado erro" role="alert">
+    <p>{{ erro() }}</p>
+    <button type="button" class="botao" (click)="carregar()">Tentar de novo</button>
+  </div>
+} @else if (visiveis().length === 0) {
+  <p class="estado">Nenhum produto encontrado para “{{ busca() }}”.</p>
+} @else {
+  <section class="grade" aria-label="Produtos">
+    @for (produto of visiveis(); track produto.id) {
+      <app-cartao-produto [produto]="produto" />
+    }
+  </section>
+}

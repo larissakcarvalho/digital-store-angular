@@ -1,0 +1,63 @@
+<a class="voltar" routerLink="/">← Voltar pra vitrine</a>
+
+@if (carregando()) {
+  <p class="estado" role="status">Carregando o produto…</p>
+} @else if (erro()) {
+  <p class="estado erro" role="alert">{{ erro() }}</p>
+} @else if (produto(); as p) {
+  <article class="detalhe">
+    <div class="foto">
+      @if (p.imagem) {
+        <img [src]="p.imagem" [alt]="p.nome" />
+      } @else {
+        <span class="sem-foto" aria-hidden="true">Digital Store</span>
+      }
+    </div>
+    <div class="info">
+      <h1>{{ p.nome }}</h1>
+      @if (p.descricao) {
+        <p class="descricao">{{ p.descricao }}</p>
+      }
+      <div class="precos">
+        @if (p.emPromocao) {
+          <span class="antigo">{{ precoAntigo() }}</span>
+        }
+        <strong>{{ preco() }}</strong>
+      </div>
+      <p class="estoque">
+        @if (p.estoque > 0) {
+          {{ p.estoque }} em estoque
+        } @else {
+          Esgotado no momento
+        }
+      </p>
+
+      @if (p.tamanhos.length > 0) {
+        <fieldset class="tamanhos">
+          <legend>Tamanho</legend>
+          <div class="opcoes">
+            @for (tamanho of p.tamanhos; track tamanho) {
+              <button
+                type="button"
+                class="opcao"
+                [class.ativa]="tamanhoEscolhido() === tamanho"
+                [attr.aria-pressed]="tamanhoEscolhido() === tamanho"
+                (click)="tamanhoEscolhido.set(tamanho)"
+              >
+                {{ tamanho }}
+              </button>
+            }
+          </div>
+        </fieldset>
+      }
+
+      <button type="button" class="botao primario" disabled>
+        Comprar (loja demonstrativa)
+      </button>
+      <p class="nota">
+        Projeto de estudo: catálogo, login e admin são reais e consomem a API
+        Java; checkout e pagamento estão fora do escopo, igual à loja atual.
+      </p>
+    </div>
+  </article>
+}

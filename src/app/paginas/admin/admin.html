@@ -1,0 +1,124 @@
+<section class="admin">
+  <header>
+    <p class="olho">Área de admin</p>
+    <h1>Produtos do catálogo</h1>
+    <p class="sub">Criar, editar e excluir consome a API Java com seu token de admin.</p>
+  </header>
+
+  @if (aviso()) {
+    <p class="aviso" role="status">{{ aviso() }}</p>
+  }
+  @if (erro()) {
+    <p class="erro-geral" role="alert">{{ erro() }}</p>
+  }
+
+  <div class="colunas">
+    <div class="lista">
+      @if (carregando()) {
+        <p class="estado" role="status">Carregando o catálogo…</p>
+      } @else if (produtos().length === 0) {
+        <p class="estado">Catálogo vazio. Crie o primeiro produto ao lado.</p>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+              <th><span class="sr-only">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (produto of produtos(); track produto.id) {
+              <tr [class.selecionado]="editando()?.id === produto.id">
+                <td>
+                  <strong>{{ produto.nome }}</strong>
+                  <span class="slug">/{{ produto.slug }}</span>
+                </td>
+                <td>{{ formatar(produto.emPromocao ? produto.precoComDesconto : produto.preco) }}</td>
+                <td>{{ produto.estoque }}</td>
+                <td class="acoes">
+                  <button type="button" class="botao pequeno" (click)="editar(produto)">
+                    Editar
+                  </button>
+                  <button type="button" class="botao pequeno perigo" (click)="excluir(produto)">
+                    Excluir
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+
+    <form class="formulario" [formGroup]="formulario" (ngSubmit)="salvar()" novalidate>
+      <h2>{{ editando() ? 'Editar produto' : 'Novo produto' }}</h2>
+
+      <label>
+        Nome
+        <input type="text" formControlName="nome" />
+        @if (formulario.controls.nome.touched && formulario.controls.nome.invalid) {
+          <span class="erro-campo">Nome é obrigatório (até 120 caracteres).</span>
+        }
+      </label>
+
+      <label>
+        Slug
+        <input type="text" formControlName="slug" placeholder="tenis-urban-classic" />
+        @if (formulario.controls.slug.touched && formulario.controls.slug.invalid) {
+          <span class="erro-campo">Só letras minúsculas, números e hífens.</span>
+        }
+      </label>
+
+      <label>
+        Descrição
+        <textarea formControlName="descricao" rows="3"></textarea>
+      </label>
+
+      <div class="dupla">
+        <label>
+          Preço (R$)
+          <input type="number" formControlName="preco" min="0" step="0.01" />
+          @if (formulario.controls.preco.touched && formulario.controls.preco.invalid) {
+            <span class="erro-campo">Preço deve ser maior que zero.</span>
+          }
+        </label>
+        <label>
+          Preço com desconto (R$)
+          <input type="number" formControlName="precoComDesconto" min="0" step="0.01" />
+          <span class="dica">Zero = sem promoção.</span>
+        </label>
+      </div>
+
+      <div class="dupla">
+        <label>
+          Estoque
+          <input type="number" formControlName="estoque" min="0" step="1" />
+          @if (formulario.controls.estoque.touched && formulario.controls.estoque.invalid) {
+            <span class="erro-campo">Estoque não pode ser negativo.</span>
+          }
+        </label>
+        <label>
+          Tamanhos
+          <input type="text" formControlName="tamanhos" placeholder="38, 39, 40" />
+          <span class="dica">Separados por vírgula; vazio se não tiver grade.</span>
+        </label>
+      </div>
+
+      <label>
+        Imagem (URL ou caminho)
+        <input type="text" formControlName="imagem" placeholder="https://…" />
+      </label>
+
+      <div class="botoes">
+        <button type="submit" class="botao primario" [disabled]="salvando()">
+          {{ salvando() ? 'Salvando…' : editando() ? 'Salvar alterações' : 'Criar produto' }}
+        </button>
+        @if (editando()) {
+          <button type="button" class="botao" (click)="novo()">Cancelar edição</button>
+        }
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 14px clamp(16px, 4vw, 48px);
+  background: rgba(18, 18, 24, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--borda);
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+}
+.marca strong {
+  color: var(--violeta-claro);
+}
+.marca-icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--violeta), #5b21b6);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.45);
+}
+nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+nav a {
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-weight: 600;
+}
+nav a:hover,
+nav a.ativo {
+  color: #fff;
+}
+.quem {
+  color: var(--texto-suave);
+}
+.conteudo {
+  flex: 1;
+  width: min(1200px, 100% - 32px);
+  margin: 0 auto;
+}
+.rodape {
+  border-top: 1px solid var(--borda);
+  padding: 24px clamp(16px, 4vw, 48px);
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+.rodape p {
+  margin: 0;
+  max-width: 1200px;
+}
